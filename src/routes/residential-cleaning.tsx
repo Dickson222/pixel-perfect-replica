@@ -2,18 +2,16 @@ import { ArrowRight, CheckCircle2, House, Sparkles } from "lucide-react";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { SiteLayout } from "@/components/site/SiteLayout";
 import { PageHero, SectionHeading } from "@/components/site/shared";
+import { pageHead } from "@/lib/head";
 
 export const Route = createFileRoute("/residential-cleaning")({
-  head: () => ({
-    meta: [
-      { title: "Residential Cleaning in Lagos | Blossom Cleaning Services" },
-      {
-        name: "description",
-        content:
-          "Residential cleaning services in Lagos for homes, apartments, estates and property owners. Deep cleaning, move-in and move-out cleaning and routine maintenance support.",
-      },
-    ],
-  }),
+  head: () =>
+    pageHead({
+      title: "Residential Cleaning in Lagos | Blossom Cleaning Services",
+      description:
+        "Residential cleaning services in Lagos for homes, apartments, estates and property owners. Deep cleaning, move-in and move-out cleaning and routine maintenance support.",
+      path: "/residential-cleaning",
+    }),
   component: ResidentialCleaningPage,
 });
 

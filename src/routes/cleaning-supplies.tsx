@@ -2,18 +2,16 @@ import { ArrowRight, CheckCircle2, Package, ShieldCheck } from "lucide-react";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { SiteLayout } from "@/components/site/SiteLayout";
 import { PageHero, SectionHeading } from "@/components/site/shared";
+import { pageHead } from "@/lib/head";
 
 export const Route = createFileRoute("/cleaning-supplies")({
-  head: () => ({
-    meta: [
-      { title: "Cleaning Chemicals & Equipment Supply | Blossom Cleaning Services" },
-      {
-        name: "description",
-        content:
-          "Professional cleaning chemicals, consumables and equipment supply for homes, offices and commercial environments in Lagos, Nigeria.",
-      },
-    ],
-  }),
+  head: () =>
+    pageHead({
+      title: "Cleaning Chemicals & Equipment Supply | Blossom Cleaning Services",
+      description:
+        "Professional cleaning chemicals, consumables and equipment supply for homes, offices and commercial environments in Lagos, Nigeria.",
+      path: "/cleaning-supplies",
+    }),
   component: CleaningSuppliesPage,
 });
 

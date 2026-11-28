@@ -2,6 +2,7 @@ import { ArrowRight, ShieldCheck } from "lucide-react";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { SiteLayout } from "@/components/site/SiteLayout";
 import { PageHero } from "@/components/site/shared";
+import { pageHead } from "@/lib/head";
 
 const policies = [
   {
@@ -23,16 +24,13 @@ const policies = [
 ];
 
 export const Route = createFileRoute("/company-policies")({
-  head: () => ({
-    meta: [
-      { title: "Company Policies | Blossom Cleaning Services" },
-      {
-        name: "description",
-        content:
-          "Blossom Cleaning Services policies overview: service standards, quality assurance, customer communication and environmental responsibility.",
-      },
-    ],
-  }),
+  head: () =>
+    pageHead({
+      title: "Company Policies | Blossom Cleaning Services",
+      description:
+        "Blossom Cleaning Services policies overview: service standards, quality assurance, customer communication and environmental responsibility.",
+      path: "/company-policies",
+    }),
   component: CompanyPoliciesPage,
 });
 

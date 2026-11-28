@@ -2,18 +2,16 @@ import { ArrowRight, CheckCircle2, Leaf, School } from "lucide-react";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { SiteLayout } from "@/components/site/SiteLayout";
 import { PageHero, SectionHeading } from "@/components/site/shared";
+import { pageHead } from "@/lib/head";
 
 export const Route = createFileRoute("/hygiene-education")({
-  head: () => ({
-    meta: [
-      { title: "Environmental & Hygiene Education | Blossom Cleaning Services" },
-      {
-        name: "description",
-        content:
-          "Environmental and hygiene education from Blossom Cleaning Services to promote cleaner environments, healthier habits and stronger hygiene awareness in communities and organisations.",
-      },
-    ],
-  }),
+  head: () =>
+    pageHead({
+      title: "Environmental & Hygiene Education | Blossom Cleaning Services",
+      description:
+        "Environmental and hygiene education from Blossom Cleaning Services to promote cleaner environments, healthier habits and stronger hygiene awareness in communities and organisations.",
+      path: "/hygiene-education",
+    }),
   component: HygieneEducationPage,
 });
 

@@ -2,18 +2,16 @@ import { ArrowRight, Building2, CheckCircle2, Factory } from "lucide-react";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { SiteLayout } from "@/components/site/SiteLayout";
 import { PageHero, SectionHeading } from "@/components/site/shared";
+import { pageHead } from "@/lib/head";
 
 export const Route = createFileRoute("/industrial-facility-support")({
-  head: () => ({
-    meta: [
-      { title: "Industrial & Facility Support Services | Blossom Cleaning Services" },
-      {
-        name: "description",
-        content:
-          "Industrial cleaning and facility support services for busy operational environments in Lagos, Nigeria. Professional support for organisations with structured facility maintenance needs.",
-      },
-    ],
-  }),
+  head: () =>
+    pageHead({
+      title: "Industrial & Facility Support Services | Blossom Cleaning Services",
+      description:
+        "Industrial cleaning and facility support services for busy operational environments in Lagos, Nigeria. Professional support for organisations with structured facility maintenance needs.",
+      path: "/industrial-facility-support",
+    }),
   component: IndustrialFacilitySupportPage,
 });
 

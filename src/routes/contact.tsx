@@ -4,18 +4,16 @@ import { SiteLayout } from "@/components/site/SiteLayout";
 import { PageHero } from "@/components/site/shared";
 import { COMPANY } from "@/lib/site";
 import { EnquiryForm } from "@/components/site/EnquiryForm";
+import { pageHead } from "@/lib/head";
 
 export const Route = createFileRoute("/contact")({
-  head: () => ({
-    meta: [
-      { title: "Contact Us | Blossom Cleaning Services" },
-      {
-        name: "description",
-        content:
-          "Contact Blossom Cleaning Services in Lagos, Nigeria. Call, email, WhatsApp or send an enquiry form for your cleaning, janitorial or facility support needs.",
-      },
-    ],
-  }),
+  head: () =>
+    pageHead({
+      title: "Contact Us | Blossom Cleaning Services",
+      description:
+        "Contact Blossom Cleaning Services in Lagos, Nigeria. Call, email, WhatsApp or send an enquiry form for your cleaning, janitorial or facility support needs.",
+      path: "/contact",
+    }),
   component: ContactPage,
 });
 

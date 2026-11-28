@@ -3,18 +3,16 @@ import { createFileRoute, Link } from "@tanstack/react-router";
 import { SiteLayout } from "@/components/site/SiteLayout";
 import { PageHero, SectionHeading } from "@/components/site/shared";
 import { CLIENTS, SECTORS_SERVED } from "@/lib/site";
+import { pageHead } from "@/lib/head";
 
 export const Route = createFileRoute("/clients")({
-  head: () => ({
-    meta: [
-      { title: "Our Clients | Blossom Cleaning Services" },
-      {
-        name: "description",
-        content:
-          "Blossom Cleaning Services supports clients across real estate, education, events, commercial and residential sectors in Lagos, Nigeria.",
-      },
-    ],
-  }),
+  head: () =>
+    pageHead({
+      title: "Our Clients | Blossom Cleaning Services",
+      description:
+        "Blossom Cleaning Services supports clients across real estate, education, events, commercial and residential sectors in Lagos, Nigeria.",
+      path: "/clients",
+    }),
   component: ClientsPage,
 });
 

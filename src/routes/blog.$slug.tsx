@@ -3,6 +3,7 @@ import { createFileRoute, Link, notFound } from "@tanstack/react-router";
 import { SiteLayout } from "@/components/site/SiteLayout";
 import { PageHero } from "@/components/site/shared";
 import { getArticle } from "@/lib/blog";
+import { pageHead } from "@/lib/head";
 
 export const Route = createFileRoute("/blog/$slug")({
   loader: ({ params }) => {
@@ -12,12 +13,14 @@ export const Route = createFileRoute("/blog/$slug")({
     }
     return { article };
   },
-  head: ({ loaderData }) => ({
-    meta: [
-      { title: `${loaderData.article.title} | Blossom Cleaning Services` },
-      { name: "description", content: loaderData.article.excerpt },
-    ],
-  }),
+  head: ({ loaderData }) =>
+    pageHead({
+      title: `${loaderData.article.title} | Blossom Cleaning Services`,
+      description: loaderData.article.excerpt,
+      path: `/blog/${loaderData.article.slug}`,
+      image: loaderData.article.image,
+      ogType: "article",
+    }),
   component: BlogArticlePage,
 });
 

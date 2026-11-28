@@ -2,19 +2,17 @@ import { ArrowRight, CheckCircle2, HardHat, Sparkles } from "lucide-react";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { SiteLayout } from "@/components/site/SiteLayout";
 import { PageHero, SectionHeading } from "@/components/site/shared";
+import { pageHead } from "@/lib/head";
 import photoVacuum from "@/assets/photo-vacuum.jpg.asset.json";
 
 export const Route = createFileRoute("/post-construction-cleaning")({
-  head: () => ({
-    meta: [
-      { title: "Post-Construction Cleaning in Lagos | Blossom Cleaning Services" },
-      {
-        name: "description",
-        content:
-          "Post-construction and post-renovation cleaning in Lagos for developers, contractors and property managers. Dust removal, detail cleaning and preparation for handover.",
-      },
-    ],
-  }),
+  head: () =>
+    pageHead({
+      title: "Post-Construction Cleaning in Lagos | Blossom Cleaning Services",
+      description:
+        "Post-construction and post-renovation cleaning in Lagos for developers, contractors and property managers. Dust removal, detail cleaning and preparation for handover.",
+      path: "/post-construction-cleaning",
+    }),
   component: PostConstructionCleaningPage,
 });
 

@@ -2,6 +2,7 @@ import { ArrowRight, CheckCircle2, Image, Sparkles } from "lucide-react";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { SiteLayout } from "@/components/site/SiteLayout";
 import { PageHero, SectionHeading } from "@/components/site/shared";
+import { pageHead } from "@/lib/head";
 const projectGallery = [
   {
     image: "/images/cleaner-mopping.jpeg",
@@ -26,16 +27,13 @@ const projectGallery = [
 ];
 
 export const Route = createFileRoute("/projects")({
-  head: () => ({
-    meta: [
-      { title: "Projects & Our Work | Blossom Cleaning Services" },
-      {
-        name: "description",
-        content:
-          "A project showcase featuring Blossom Cleaning Services work across commercial, residential, deep cleaning and event support environments.",
-      },
-    ],
-  }),
+  head: () =>
+    pageHead({
+      title: "Projects & Our Work | Blossom Cleaning Services",
+      description:
+        "A project showcase featuring Blossom Cleaning Services work across commercial, residential, deep cleaning and event support environments.",
+      path: "/projects",
+    }),
   component: ProjectsPage,
 });
 

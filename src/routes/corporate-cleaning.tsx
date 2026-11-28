@@ -2,19 +2,17 @@ import { ArrowRight, Building2, CheckCircle2, ShieldCheck } from "lucide-react";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { SiteLayout } from "@/components/site/SiteLayout";
 import { PageHero, SectionHeading } from "@/components/site/shared";
+import { pageHead } from "@/lib/head";
 import photoLobby from "@/assets/photo-mopping-lobby.jpg.asset.json";
 
 export const Route = createFileRoute("/corporate-cleaning")({
-  head: () => ({
-    meta: [
-      { title: "Corporate & Commercial Cleaning in Lagos | Blossom Cleaning Services" },
-      {
-        name: "description",
-        content:
-          "Corporate and commercial cleaning services in Lagos for offices, commercial facilities, real estate, hospitality and schools. Structured operations with supervision and quality assurance.",
-      },
-    ],
-  }),
+  head: () =>
+    pageHead({
+      title: "Corporate & Commercial Cleaning in Lagos | Blossom Cleaning Services",
+      description:
+        "Corporate and commercial cleaning services in Lagos for offices, commercial facilities, real estate, hospitality and schools. Structured operations with supervision and quality assurance.",
+      path: "/corporate-cleaning",
+    }),
   component: CorporateCleaningPage,
 });
 

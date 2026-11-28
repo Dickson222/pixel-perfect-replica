@@ -2,18 +2,16 @@ import { ArrowRight, MessageSquareQuote } from "lucide-react";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { SiteLayout } from "@/components/site/SiteLayout";
 import { PageHero, SectionHeading } from "@/components/site/shared";
+import { pageHead } from "@/lib/head";
 
 export const Route = createFileRoute("/testimonials")({
-  head: () => ({
-    meta: [
-      { title: "Testimonials | Blossom Cleaning Services" },
-      {
-        name: "description",
-        content:
-          "Customer feedback and service commitment for Blossom Cleaning Services. A clean, professional page that invites enquiries without inventing testimonials.",
-      },
-    ],
-  }),
+  head: () =>
+    pageHead({
+      title: "Testimonials | Blossom Cleaning Services",
+      description:
+        "Customer feedback and service commitment for Blossom Cleaning Services. A clean, professional page that invites enquiries without inventing testimonials.",
+      path: "/testimonials",
+    }),
   component: TestimonialsPage,
 });
 

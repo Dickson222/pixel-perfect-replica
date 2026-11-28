@@ -3,6 +3,7 @@ import { createFileRoute, Link } from "@tanstack/react-router";
 import { SiteLayout } from "@/components/site/SiteLayout";
 import { PageHero, SectionHeading } from "@/components/site/shared";
 import { COMPANY } from "@/lib/site";
+import { pageHead } from "@/lib/head";
 import teamGroup from "@/assets/team-group.jpg.asset.json";
 
 const VALUES = [
@@ -29,16 +30,13 @@ const VALUES = [
 ];
 
 export const Route = createFileRoute("/about")({
-  head: () => ({
-    meta: [
-      { title: "About Blossom Cleaning Services | Professional Cleaning Company in Lagos" },
-      {
-        name: "description",
-        content:
-          "Learn about Blossom Cleaning Services, a professional cleaning and facility support company in Lagos, Nigeria. Established in February 2024 and integrated into Blossom Global Multilinks Limited in April 2025.",
-      },
-    ],
-  }),
+  head: () =>
+    pageHead({
+      title: "About Blossom Cleaning Services | Professional Cleaning Company in Lagos",
+      description:
+        "Learn about Blossom Cleaning Services, a professional cleaning and facility support company in Lagos, Nigeria. Established in February 2024 and integrated into Blossom Global Multilinks Limited in April 2025.",
+      path: "/about",
+    }),
   component: AboutPage,
 });
 

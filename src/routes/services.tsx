@@ -12,6 +12,7 @@ import {
   DialogTitle,
 } from "@/components/ui/dialog";
 import { ALL_SERVICES } from "@/lib/site";
+import { pageHead } from "@/lib/head";
 
 const serviceCategories = [
   {
@@ -67,16 +68,13 @@ const serviceCategories = [
 ];
 
 export const Route = createFileRoute("/services")({
-  head: () => ({
-    meta: [
-      { title: "Our Services | Blossom Cleaning Services" },
-      {
-        name: "description",
-        content:
-          "Explore Blossom Cleaning Services for janitorial staffing and workforce management, residential and commercial cleaning, deep cleaning, maintenance, post-construction cleaning, upholstery and carpet cleaning, exterior washing, janitorial training and hygiene education in Lagos.",
-      },
-    ],
-  }),
+  head: () =>
+    pageHead({
+      title: "Our Services | Blossom Cleaning Services",
+      description:
+        "Explore Blossom Cleaning Services for janitorial staffing and workforce management, residential and commercial cleaning, deep cleaning, maintenance, post-construction cleaning, upholstery and carpet cleaning, exterior washing, janitorial training and hygiene education in Lagos.",
+      path: "/services",
+    }),
   component: ServicesPage,
 });
 

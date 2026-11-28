@@ -3,18 +3,16 @@ import { createFileRoute, Link } from "@tanstack/react-router";
 import { SiteLayout } from "@/components/site/SiteLayout";
 import { PageHero, SectionHeading } from "@/components/site/shared";
 import { BLOG_ARTICLES } from "@/lib/blog";
+import { pageHead } from "@/lib/head";
 
 export const Route = createFileRoute("/blog")({
-  head: () => ({
-    meta: [
-      { title: "Blog | Blossom Cleaning Services" },
-      {
-        name: "description",
-        content:
-          "Educational articles on office cleaning, janitorial staffing, commercial cleaning, residential cleaning and hygiene best practices for homes and organisations in Lagos.",
-      },
-    ],
-  }),
+  head: () =>
+    pageHead({
+      title: "Blog | Blossom Cleaning Services",
+      description:
+        "Educational articles on office cleaning, janitorial staffing, commercial cleaning, residential cleaning and hygiene best practices for homes and organisations in Lagos.",
+      path: "/blog",
+    }),
   component: BlogPage,
 });
 

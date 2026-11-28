@@ -4,18 +4,16 @@ import { SiteLayout } from "@/components/site/SiteLayout";
 import { PageHero } from "@/components/site/shared";
 import { EnquiryForm } from "@/components/site/EnquiryForm";
 import { COMPANY } from "@/lib/site";
+import { pageHead } from "@/lib/head";
 
 export const Route = createFileRoute("/request-a-quote")({
-  head: () => ({
-    meta: [
-      { title: "Request a Quote | Blossom Cleaning Services" },
-      {
-        name: "description",
-        content:
-          "Request a quote for Blossom Cleaning Services residential, corporate, janitorial and facility support needs in Lagos, Nigeria.",
-      },
-    ],
-  }),
+  head: () =>
+    pageHead({
+      title: "Request a Quote | Blossom Cleaning Services",
+      description:
+        "Request a quote for Blossom Cleaning Services residential, corporate, janitorial and facility support needs in Lagos, Nigeria.",
+      path: "/request-a-quote",
+    }),
   component: RequestQuotePage,
 });
 

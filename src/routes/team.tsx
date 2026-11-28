@@ -12,17 +12,15 @@ import {
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { SiteLayout } from "@/components/site/SiteLayout";
 import { PageHero, SectionHeading } from "@/components/site/shared";
+import { pageHead } from "@/lib/head";
 export const Route = createFileRoute("/team")({
-  head: () => ({
-    meta: [
-      { title: "Our Team | Blossom Cleaning Services" },
-      {
-        name: "description",
-        content:
-          "Meet the team behind Blossom Cleaning Services — professional cleaning personnel, supervisors and support staff working to deliver consistent service standards.",
-      },
-    ],
-  }),
+  head: () =>
+    pageHead({
+      title: "Our Team | Blossom Cleaning Services",
+      description:
+        "Meet the team behind Blossom Cleaning Services — professional cleaning personnel, supervisors and support staff working to deliver consistent service standards.",
+      path: "/team",
+    }),
   component: TeamPage,
 });
 

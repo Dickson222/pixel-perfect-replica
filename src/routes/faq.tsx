@@ -2,6 +2,7 @@ import { ArrowRight, CheckCircle2, ChevronDown } from "lucide-react";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { SiteLayout } from "@/components/site/SiteLayout";
 import { PageHero } from "@/components/site/shared";
+import { pageHead } from "@/lib/head";
 
 const faqs = [
   {
@@ -57,16 +58,13 @@ const faqs = [
 ];
 
 export const Route = createFileRoute("/faq")({
-  head: () => ({
-    meta: [
-      { title: "FAQs | Blossom Cleaning Services" },
-      {
-        name: "description",
-        content:
-          "Frequently asked questions about Blossom Cleaning Services, including corporate cleaning, janitorial staffing, residential support and quotation requests.",
-      },
-    ],
-  }),
+  head: () =>
+    pageHead({
+      title: "FAQs | Blossom Cleaning Services",
+      description:
+        "Frequently asked questions about Blossom Cleaning Services, including corporate cleaning, janitorial staffing, residential support and quotation requests.",
+      path: "/faq",
+    }),
   component: FaqPage,
 });
 

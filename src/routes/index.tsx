@@ -15,6 +15,7 @@ import { CTABand, SectionHeading } from "@/components/site/shared";
 import { EnquiryForm } from "@/components/site/EnquiryForm";
 import { COMPANY, SERVICE_PAGES, CLIENTS, SECTORS_SERVED } from "@/lib/site";
 import { BLOG_ARTICLES } from "@/lib/blog";
+import { pageHead } from "@/lib/head";
 import photoLobby from "@/assets/photo-mopping-lobby.jpg.asset.json";
 import photoVacuum from "@/assets/photo-vacuum.jpg.asset.json";
 import photoDeepClean from "@/assets/photo-deep-clean.jpg.asset.json";
@@ -22,28 +23,15 @@ import photoTvConsole from "@/assets/photo-tv-console.jpg.asset.json";
 import teamGroup from "@/assets/team-group.jpg.asset.json";
 
 export const Route = createFileRoute("/")({
-  head: () => ({
-    meta: [
-      {
-        title: "Blossom Cleaning Services | Professional Cleaning Company in Lagos",
-      },
-      {
-        name: "description",
-        content:
-          "Professional cleaning and facility support company in Lagos, Nigeria — corporate cleaning, residential cleaning, janitorial staffing, post-construction cleaning and more. Request a quote today.",
-      },
-      {
-        property: "og:title",
-        content: "Blossom Cleaning Services | Professional Cleaning Company in Lagos",
-      },
-      {
-        property: "og:description",
-        content:
-          "From corporate offices and residential estates to large-scale facilities and post-construction projects — structured, reliable, professional cleaning solutions in Lagos.",
-      },
-      { property: "og:type", content: "website" },
-    ],
-  }),
+  head: () =>
+    pageHead({
+      title: "Blossom Cleaning Services | Professional Cleaning Company in Lagos",
+      description:
+        "Professional cleaning and facility support company in Lagos, Nigeria — corporate cleaning, residential cleaning, janitorial staffing, post-construction cleaning and more. Request a quote today.",
+      ogDescription:
+        "From corporate offices and residential estates to large-scale facilities and post-construction projects — structured, reliable, professional cleaning solutions in Lagos.",
+      path: "/",
+    }),
   component: Home,
 });
 

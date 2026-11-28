@@ -3,18 +3,16 @@ import { createFileRoute, Link } from "@tanstack/react-router";
 import { SiteLayout } from "@/components/site/SiteLayout";
 import { PageHero, SectionHeading } from "@/components/site/shared";
 import photoTvConsole from "@/assets/photo-tv-console.jpg.asset.json";
+import { pageHead } from "@/lib/head";
 
 export const Route = createFileRoute("/event-cleaning")({
-  head: () => ({
-    meta: [
-      { title: "Event & Exhibition Cleaning in Lagos | Blossom Cleaning Services" },
-      {
-        name: "description",
-        content:
-          "Event and exhibition cleaning support in Lagos for venues, event organisers, hospitality businesses and high-traffic gatherings. Pre-event, during-event and post-event cleaning support.",
-      },
-    ],
-  }),
+  head: () =>
+    pageHead({
+      title: "Event & Exhibition Cleaning in Lagos | Blossom Cleaning Services",
+      description:
+        "Event and exhibition cleaning support in Lagos for venues, event organisers, hospitality businesses and high-traffic gatherings. Pre-event, during-event and post-event cleaning support.",
+      path: "/event-cleaning",
+    }),
   component: EventCleaningPage,
 });
 

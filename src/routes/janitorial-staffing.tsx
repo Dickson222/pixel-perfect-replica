@@ -2,18 +2,16 @@ import { ArrowRight, CheckCircle2, ClipboardList, Users } from "lucide-react";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { SiteLayout } from "@/components/site/SiteLayout";
 import { PageHero, SectionHeading } from "@/components/site/shared";
+import { pageHead } from "@/lib/head";
 
 export const Route = createFileRoute("/janitorial-staffing")({
-  head: () => ({
-    meta: [
-      { title: "Janitorial Staffing Services in Lagos | Blossom Cleaning Services" },
-      {
-        name: "description",
-        content:
-          "Professional janitorial staffing and workforce management for schools, hotels, commercial facilities and property companies in Lagos and beyond.",
-      },
-    ],
-  }),
+  head: () =>
+    pageHead({
+      title: "Janitorial Staffing Services in Lagos | Blossom Cleaning Services",
+      description:
+        "Professional janitorial staffing and workforce management for schools, hotels, commercial facilities and property companies in Lagos and beyond.",
+      path: "/janitorial-staffing",
+    }),
   component: JanitorialStaffingPage,
 });
 
