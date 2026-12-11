@@ -44,6 +44,8 @@ const PROPERTY_TYPES = [
 
 const FREQUENCIES = ["One-time", "Daily", "Weekly", "Monthly", "Custom arrangement"];
 
+const WEB3FORMS_ACCESS_KEY = "81ac7759-2f45-4631-aece-2b302853b1a2";
+
 type Kind = "quote" | "booking" | "corporate" | "contact";
 
 type Values = {
@@ -119,7 +121,8 @@ export function EnquiryForm({
     e.preventDefault();
     if (!validate()) return;
 
-    const accessKey = import.meta.env["VITE_WEB3FORMS_ACCESS_KEY"]?.trim();
+    const accessKey =
+      import.meta.env["VITE_WEB3FORMS_ACCESS_KEY"]?.trim() || WEB3FORMS_ACCESS_KEY;
     if (!accessKey) {
       setStatus("failed");
       setServerError(
